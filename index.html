@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C.A.G.R.İ | Ceren Duran AI HUD Portföy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-protocol="cyan">
+
+    <div id="hudCrosshair" class="hud-crosshair">
+        <div class="cross-ring"></div>
+        <span class="cross-coords" id="crossCoords">X:000 Y:000</span>
+    </div>
+
+    
+    <canvas id="hud-canvas"></canvas>
+
+    
+    <header class="hud-header">
+        <div class="sys-status">
+            <span class="pulse-dot"></span>
+            <span id="sysBannerText">SİSTEM ÇEVRİMİÇİ // C.A.G.R.İ v5.0</span>
+        </div>
+        <nav class="hud-nav">
+            <a href="#cekirdek">[ ÇEKİRDEK ]</a>
+            <a href="#uzayradari">[ UZAY RADARI ]</a>
+            <a href="#prototip">[ ZAMAN ÇİZELGESİ ]</a>
+            <a href="#kimlik">[ KİMLİK ]</a>
+            <a href="#arsiv">[ ARŞİV ]</a>
+            <a href="#iletisim">[ BAĞLANTI ]</a>
+        </nav>
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <button id="protocolToggleBtn" class="protocol-btn" title="Savaş / Hologram Temasını Değiştir">[ MOD: HOLOGRAM ]</button>
+            <button id="xrayToggleBtn" class="xray-btn" title="Teknik Mimari Röntgenini Aç/Kapat">[ RÖNTGEN ]</button>
+            <div class="sys-clock" id="hudClock">00:00:00</div>
+        </div>
+    </header>
+
+    
+    <section id="cekirdek" class="hero-hud xray-target" data-tech="ARCH: 3D Neural Sphere + Orbital Satellites + Boot Sequence">
+        <div class="hud-side-panel left-panel">
+            <div class="biometric-box" id="biometricScanner" title="Biyometrik Tarama Başlatmak İçin Tıkla!">
+                <div class="bio-laser" id="bioLaser"></div>
+                <span class="t-label">BİYOMETRİK DOĞRULAMA</span>
+                <div class="bio-icon">🧬 [ KİMLİK TARA ]</div>
+                <span class="bio-status" id="bioStatusText">DURUM: DOĞRULAMA BEKLİYOR</span>
+            </div>
+
+            <div class="telemetry-box">
+                <span class="t-label">GELİŞTİRİCİ</span>
+                <span class="t-val">CEREN DURAN // GÜMÜŞHANE - ANKARA</span>
+            </div>
+            <div class="telemetry-box">
+                <span class="t-label">KURUM & BÖLÜM</span>
+                <span class="t-val">OSTİM TEKNİK ÜNİ. • BİLGİSAYAR PROG. (1)</span>
+            </div>
+            <div class="live-stream-box">
+                <span class="t-label">CANLI TELEMETRİ AKIŞI</span>
+                <pre id="leftTelemetryStream">SYS_INIT: OK...</pre>
+            </div>
+        </div>
+
+        <div class="core-wrapper" id="cagriCore" title="Sistem Taraması Başlatmak İçin Tıkla!">
+            <div class="ring ring-outer"></div>
+            <div class="ring ring-dashed"></div>
+            <div class="ring ring-inner"></div>
+            <div class="ring ring-scanner"></div>
+            <div class="core-center">
+                <span class="core-sub">AI SYSTEM</span>
+                <h1 class="core-title">C.A.G.R.İ</h1>
+                <span class="core-hint" id="coreStatusText">[ ANALİZ İÇİN TIKLA ]</span>
+            </div>
+        </div>
+
+        <div class="hud-side-panel right-panel">
+            <div class="telemetry-box">
+                <span class="t-label">ANA MİSYON</span>
+                <span class="t-val">SIFIRDAN ÖZGÜN YAPAY ZEKA</span>
+            </div>
+            <div class="telemetry-box">
+                <span class="t-label">HEDEF PROTOKOL</span>
+                <span class="t-val">DGS → BİLGİSAYAR MÜHENDİSLİĞİ</span>
+            </div>
+            <div class="telemetry-box">
+                <span class="t-label">SERTİFİKA & DİL</span>
+                <span class="t-val">KOSGEB GİRİŞİMCİLİK • İNGİLİZCE B2</span>
+            </div>
+            <div class="live-stream-box">
+                <span class="t-label">NÖRAL ÇEKİRDEK FREKANSI</span>
+                <pre id="rightTelemetryStream">FREQ: 98.4 Hz [STABLE]</pre>
+            </div>
+        </div>
+
+        <div class="command-console xray-target" data-tech="ARCH: Web Speech API (STT/TTS) + LocalStorage Neural Memory">
+            <div class="console-output" id="consoleOutput">
+                > C.A.G.R.İ v5.0 Aktif. Soru sorabilir, biyometrik tarama yapabilir veya "Öğren: soru = cevap" yazabilirsiniz!
+            </div>
+
+            <form class="voice-input-bar" id="cagriVoiceForm">
+                <button type="button" id="micBtn" class="mic-btn" title="Mikrofonla Soru Sor">🎤 MİKROFON</button>
+                <input type="text" id="cagriTextInput" placeholder="Soru sorun veya öğretin (Örn: Öğren: favori ders = Algoritma)" autocomplete="off">
+                <button type="submit" class="hud-btn">GÖNDER</button>
+            </form>
+
+            <div class="memory-bar">
+                <span id="memoryCountLabel">🧠 Öğrenilen Ek Bilgi Sayısı: 0</span>
+                <button type="button" id="clearMemoryBtn" class="clear-mem-btn">Hafızayı Sıfırla</button>
+            </div>
+
+            <div class="console-buttons">
+                <button class="hud-btn" data-cmd="kimlik">01. KİMLİK TARAMASI</button>
+                <button class="hud-btn" data-cmd="vizyon">02. YAPAY ZEKA VİZYONU</button>
+                <button class="hud-btn" data-cmd="arsiv">03. KÜTÜPHANE & SİNEMA</button>
+                <button class="hud-btn" data-cmd="tarama">04. TAM SİSTEM TARAMASI</button>
+            </div>
+        </div>
+    </section>
+
+    
+    <section id="uzayradari" class="hud-section">
+        <div class="hud-container xray-target" data-tech="ARCH: Interactive Radar Sweep + Cosmic Telemetry Database">
+            <h2 class="hud-heading">// 01. KOZMİK YILDIZ HARİTASI & UZAY RADARI</h2>
+            <p class="section-sub-hud">Ceren'in uzay ve bilim kurgu tutkusundan ilham alan derin uzay hedeflerini taramak için koordinat seçin:</p>
+            
+            <div class="radar-grid">
+                <div class="radar-visual-box">
+                    <div class="radar-circle">
+                        <div class="radar-sweep"></div>
+                        <div class="radar-blip b1" title="Tau Ceti"></div>
+                        <div class="radar-blip b2" title="Gargantua"></div>
+                        <div class="radar-blip b3" title="Ay Üssü Artemis"></div>
+                    </div>
+                    <span class="radar-caption">DERİN UZAY TARAYICI // AKTİF</span>
+                </div>
+
+                <div class="radar-controls">
+                    <div class="space-target-card active" data-space="tauceti">
+                        <span class="node-code">HEDEF 01 • KURTULUŞ PROJESİ</span>
+                        <h4>Tau Ceti Yıldız Sistemi (11.9 Işık Yılı)</h4>
+                        <p>Andy Weir'ın başyapıtındaki yıldızlararası kurtarma görevi koordinatı.</p>
+                    </div>
+                    <div class="space-target-card" data-space="gargantua">
+                        <span class="node-code">HEDEF 02 • INTERSTELLAR</span>
+                        <h4>Gargantua Süper Kütleli Kara Deliği</h4>
+                        <p>Zaman genişlemesi ve olay ufku kütleçekim simülasyon noktası.</p>
+                    </div>
+                    <div class="space-target-card" data-space="artemis">
+                        <span class="node-code">HEDEF 03 • ARTEMIS</span>
+                        <h4>Ay Şehri Artemis (Tranquillity Üssü)</h4>
+                        <p>Ay yüzeyindeki ilk ticari koloni ve mühendislik üssü.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section id="prototip" class="hud-section">
+        <div class="hud-container xray-target" data-tech="ARCH: Dynamic DOM Manipulation + Event Delegation">
+            <h2 class="hud-heading">// 02. MARK GELİŞİM PROTOKOLÜ & KARİYER ZAMAN ÇİZELGESİ</h2>
+            <p class="section-sub-hud">Aşamaların üzerine tıklayarak C.A.G.R.İ'nin o aşama hakkındaki sesli ve teknik analizini başlatın:</p>
+            
+            <div class="timeline-nodes">
+                <div class="t-node active" data-step="step1">
+                    <span class="node-code">MARK I</span>
+                    <h4>OSTİM Teknik Üni.</h4>
+                    <p>Programcılık Temeli</p>
+                </div>
+                <div class="t-node" data-step="step2">
+                    <span class="node-code">MARK II</span>
+                    <h4>Web & Algoritma</h4>
+                    <p>KOSGEB & B2 İngilizce</p>
+                </div>
+                <div class="t-node" data-step="step3">
+                    <span class="node-code">MARK III</span>
+                    <h4>DGS Mühendislik</h4>
+                    <p>Bilgisayar Mühendisliği</p>
+                </div>
+                <div class="t-node" data-step="step4">
+                    <span class="node-code">MARK LXXXV</span>
+                    <h4>Proje C.A.G.R.İ AI</h4>
+                    <p>Sıfırdan Özgün Yapay Zeka</p>
+                </div>
+            </div>
+
+            <div class="hud-card prototype-detail-box" id="prototypeDetailBox">
+                <span class="t-label">AKTİF PROTOKOL ANALİZİ // MARK I</span>
+                <h3>01. OSTİM Teknik Üniversitesi — Bilgisayar Programcılığı (1. Sınıf)</h3>
+                <p>Yazılım mühendisliği yolculuğunun ilk basamağı. Algoritma kurma, problem çözme mantığı ve modern programlama dillerinin temelleri bu aşamada inşa ediliyor.</p>
+            </div>
+        </div>
+    </section>
+
+    
+    <section id="kimlik" class="hud-section">
+        <div class="hud-container xray-target" data-tech="ARCH: Responsive CSS Grid Layout + Dynamic CSS Variables">
+            <h2 class="hud-heading">// 03. GELİŞTİRİCİ PROFİLİ & VİZYON</h2>
+            <div class="hud-grid-2">
+                <div class="hud-card">
+                    <h3>> HAKKIMDA</h3>
+                    <p>Ben <strong>Ceren Duran</strong>. Aslen Gümüşhaneliyim ve Ankara'da yaşıyorum. OSTİM Teknik Üniversitesi Bilgisayar Programcılığı 1. sınıf öğrencisiyim. <strong>KOSGEB Girişimcilik Sertifikası</strong> ve <strong>B2 İngilizce</strong> yetkinliğimle teknolojiyi girişimcilik vizyonuyla birleştiriyorum.</p>
+                </div>
+                <div class="hud-card">
+                    <h3>> PROJE C.A.G.R.İ MİSYONU</h3>
+                    <p>Abim Çağrı'nın isminden ilham alan bu proje ile mezuniyet sonrası <strong>DGS ile Bilgisayar Mühendisliği</strong>'ne geçerek; hazır kalıplar yerine tamamen kendi algoritmalarımla çalışan özgün bir yapay zeka asistanı inşa etmeyi hedefliyorum.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section id="arsiv" class="hud-section">
+        <div class="hud-container xray-target" data-tech="ARCH: Structured Data Schema & Flexbox Chips">
+            <h2 class="hud-heading">// 04. BİLİM KURGU, KİTAP & SİNEMA VERİTABANI</h2>
+            <div class="hud-grid-2">
+                <div class="hud-card">
+                    <h3>📚 OKUMA LİSTESİ</h3>
+                    <ul class="hud-list">
+                        <li><strong>Kurtuluş Projesi</strong> — Andy Weir</li>
+                        <li><strong>Artemis</strong> — Andy Weir</li>
+                        <li><strong>Küçük Prens</strong> — Antoine de Saint-Exupéry</li>
+                        <li><strong>Maymunlar Gezegeni</strong> — Pierre Boulle</li>
+                        <li><strong>Marvel Çizgi Romanları</strong> — Çoklu Evren Serileri</li>
+                    </ul>
+                </div>
+                <div class="hud-card">
+                    <h3>🎬 FİLM, DİZİ & MÜZİK VERİTABANI</h3>
+                    <ul class="hud-list">
+                        <li><strong>Filmler:</strong> Interstellar, Prestij, The Dark Knight, Nightcrawler, Kill Bill Vol. 1 & 2</li>
+                        <li><strong>Diziler:</strong> Loki, The Day of the Jackal, Band of Brothers, Dexter</li>
+                        <li><strong>Müzik & Hobi:</strong> Klasik, Country, Pop • Uzay Bilimleri</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section id="iletisim" class="hud-section">
+        <div class="hud-container">
+            <div class="hud-card contact-hud-box">
+                <h2>// İLETİŞİM PROTOKOLÜ</h2>
+                <p>Yapay zeka projeleri, yazılım veya bilim kurgu üzerine bağlantı kurmak için:</p>
+                <a href="mailto:cerenurcan.cagri@gmail.com" class="hud-mail-btn">cerenurcan.cagri@gmail.com</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="hud-footer">
+        C.A.G.R.İ AI SYSTEM // CEREN DURAN • OSTİM TEKNİK ÜNİVERSİTESİ © 2026
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
