@@ -31,7 +31,9 @@
             <a href="#iletisim">[ BAĞLANTI ]</a>
         </nav>
         <div style="display: flex; align-items: center; gap: 10px;">
-            <button id="protocolToggleBtn" class="protocol-btn" title="Savaş / Hologram Temasını Değiştir">[ MOD: HOLOGRAM ]</button>
+                        <button id="dailyBriefBtn" class="protocol-btn" title="Günlük Sistem Brifingini Dinle">[ 📡 BRİFİNG ]</button>
+
+ <button id="protocolToggleBtn" class="protocol-btn" title="Savaş / Hologram Temasını Değiştir">[ MOD: HOLOGRAM ]</button>
             <button id="xrayToggleBtn" class="xray-btn" title="Teknik Mimari Röntgenini Aç/Kapat">[ RÖNTGEN ]</button>
             <div class="sys-clock" id="hudClock">00:00:00</div>
         </div>
@@ -250,6 +252,39 @@
     <footer class="hud-footer">
         C.A.G.R.İ AI SYSTEM // CEREN DURAN • OSTİM TEKNİK ÜNİVERSİTESİ © 2026
     </footer>
+    
+    <section id="frekans" class="hud-section">
+        <div class="hud-container">
+            <h2 class="hud-heading">// FREKANS MODÜLÜ & GİZLİ PROTOKOL</h2>
+            <div class="hud-grid-2">
+                
+                
+                <div class="hud-card">
+                    <span class="t-label">SES SPEKTRUMU // FAVORİ TÜRLER</span>
+                    <h3>🎵 Hologram Müzik Frekans Oynatıcısı</h3>
+                    <div class="eq-bars" id="eqBars">
+                        <span></span><span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                    <p id="musicGenreDesc" style="margin: 10px 0; font-size: 0.84rem;">Aktif Frekans: <strong>Klasik Müzik</strong> — Odaklanma ve algoritma geliştirme sırasında en büyük ilham kaynağı.</p>
+                    <div class="console-buttons" style="justify-content: flex-start;">
+                        <button type="button" class="hud-btn genre-btn active" data-genre="klasik">🎻 KLASİK</button>
+                        <button type="button" class="hud-btn genre-btn" data-genre="country">🤠 COUNTRY</button>
+                        <button type="button" class="hud-btn genre-btn" data-genre="pop">🎧 POP</button>
+                    </div>
+                </div>
+
+                
+                <div class="hud-card" style="border-left: 4px solid var(--accent);">
+                    <span class="t-label">GİZLİ SİSTEM KOMUTU // EASTER EGG</span>
+                    <h3>⚡ Stark Overdrive Protokolü</h3>
+                    <p style="margin-bottom: 12px;">Merkezdeki <strong>C.A.G.R.İ çekirdeğine 3 kez hızlıca tıklayarak</strong> veya klavyeden <strong>"S" tuşuna basarak</strong> yüksek enerji modunu tetikleyebilirsiniz.</p>
+                    <button type="button" id="manualOverdriveBtn" class="mic-btn" style="width: 100%;">⚡ OVERDRIVE PROTOKOLÜNÜ BAŞLAT</button>
+                </div>
+
+            </div>
+        </div>
+    </section>
 
     <script src="script.js"></script>
 </body>

@@ -606,3 +606,103 @@ function drawHudBg() {
     requestAnimationFrame(drawHudBg);
 }
 drawHudBg();
+
+
+
+const genreInfo = {
+    klasik: {
+        html: "Aktif Frekans: <strong>Klasik Müzik</strong> — Odaklanma ve algoritma geliştirme sırasında en büyük ilham kaynağı.",
+        speech: "Klasik müzik frekansı aktif. Odaklanma ve yazılım geliştirme için ideal atmosfer sağlandı.",
+        speed: "0.9s"
+    },
+    country: {
+        html: "Aktif Frekans: <strong>Country Müzik</strong> — Yolculuk ruhu, akustik tınılar ve hikâye anlatıcılığı frekansı.",
+        speech: "Kantri müzik frekansı aktif. Akustik tınılar devreye alındı.",
+        speed: "0.65s"
+    },
+    pop: {
+        html: "Aktif Frekans: <strong>Pop Müzik</strong> — Yüksek enerji, dinamik ritim ve motivasyon frekansı.",
+        speech: "Pop müzik frekansı aktif. Yüksek enerji ve dinamik ritim modu devrede.",
+        speed: "0.45s"
+    }
+};
+
+document.querySelectorAll(".genre-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+        document.querySelectorAll(".genre-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const g = btn.getAttribute("data-genre");
+        const data = genreInfo[g];
+        if (data) {
+            document.getElementById("musicGenreDesc").innerHTML = data.html;
+            document.querySelectorAll(".eq-bars span").forEach(bar => {
+                bar.style.animationDuration = data.speed;
+            });
+            activateCore(`> MÜZİK FREKANSI GÜNCELLENDİ: ${g.toUpperCase()} Modu Aktif.`, data.speech);
+        }
+    });
+});
+
+
+function triggerStarkOverdrive() {
+    if (document.body.classList.contains("overdrive-mode")) return;
+    document.body.classList.add("overdrive-mode");
+    orbitAngle += 0.5;
+    activateCore(
+        "> ⚡ GİZLİ PROTOKOL AKTİF [STARK OVERDRIVE]: Tüm çekirdek sistemleri maksimum güç kapasitesine ulaştı!",
+        "Gizli protokol devreye alındı. Tüm sistemler maksimum güç kapasitesinde çalışıyor. Başarıya hazırsınız Ceren Duran."
+    );
+    setTimeout(() => {
+        document.body.classList.remove("overdrive-mode");
+    }, 5500);
+}
+
+
+let coreClickCount = 0;
+let coreClickTimer = null;
+
+if (core) {
+    core.addEventListener("click", () => {
+        coreClickCount++;
+        clearTimeout(coreClickTimer);
+        if (coreClickCount >= 3) {
+            coreClickCount = 0;
+            triggerStarkOverdrive();
+        } else {
+            coreClickTimer = setTimeout(() => { coreClickCount = 0; }, 700);
+        }
+    });
+}
+
+
+document.addEventListener("keydown", (e) => {
+    if (document.activeElement.tagName === "INPUT") return;
+    if (e.key.toLowerCase() === "s") triggerStarkOverdrive();
+});
+
+const manualOverdriveBtn = document.getElementById("manualOverdriveBtn");
+if (manualOverdriveBtn) {
+    manualOverdriveBtn.addEventListener("click", triggerStarkOverdrive);
+}
+
+
+
+const dailyBriefBtn = document.getElementById("dailyBriefBtn");
+
+if (dailyBriefBtn) {
+    dailyBriefBtn.addEventListener("click", () => {
+        const now = new Date();
+        const hour = now.getHours();
+        const timeStr = now.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+
+        let greeting = "İyi günler";
+        if (hour >= 6 && hour < 12) greeting = "Günaydın";
+        else if (hour >= 18 && hour < 23) greeting = "İyi akşamlar";
+        else if (hour >= 23 || hour < 6) greeting = "İyi geceler";
+
+        const briefText = `> GÜNLÜK BRİFİNG [ANKARA • ${timeStr}]: ${greeting} Ceren Duran. Tüm yapay zeka ve telemetri sistemleri stabil. Bugünün odağı: Algoritma geliştirme ve uzay bilimleri araştırması.`;
+        const briefSpeech = `${greeting} Ceren Duran. Ankara yerel saati ${timeStr}. Tüm yapay zeka ve telemetri sistemleri stabil çalışıyor. Bugünün odağı algoritma geliştirme ve uzay bilimleri araştırması.`;
+
+        activateCore(briefText, briefSpeech);
+    });
+}
